@@ -1041,7 +1041,7 @@ def main():
     fc_parts.append("".join(concat_in) + f"concat=n={n_seg}:v=1:a=0,setpts=N/(60*TB)[vout]")
     fc_parts.append(f"[{n_seg}:a]highpass=f=80,volume=1.38,alimiter=limit=0.92:attack=2:release=40[av]")
     fc_parts.append(f"[{n_seg+1}:a]volume=0.19[ab]")
-    fc_parts.append(f"[{n_seg+2}:a]volume=0.38[as]")
+    fc_parts.append(f"[{n_seg+2}:a]volume=0.48[as]")
     fc_parts.append("[av][ab][as]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]")
 
     run_ffmpeg([
