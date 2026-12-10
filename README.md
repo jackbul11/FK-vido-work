@@ -14,7 +14,9 @@
 │   ├── render_video.py              # 12.mp4 18镜自动成片渲染（1080x1920 60fps）
 │   ├── build_audio_9301.py          # IMG_9301 精确时间轴、24.22s 卡点与无干扰中段 BGM 混音
 │   └── render_video_9301.py         # IMG_9301 17镜精剪渲染（IP上下轨迹 + 64³ 3D LUT 同色系调色）
-├── .agents/skills/sound/            # Freesound 音效检索与下载 Skill
+├── .agents/skills/
+│   ├── luxury-ip-edit/              # 静奢竖屏 IP 剪辑模版 Skill（规范 + 分析/质检/60fps 渲染引擎）
+│   └── sound/                       # Freesound 音效检索与下载 Skill
 ├── sfx/
 │   └── typewriter_times.txt         # 打字机关键帧时刻表（配套 CC0 mp3 音效由本地放置）
 ├── 参考/
@@ -43,7 +45,15 @@
 ### 2. `12.mp4` 18 镜精剪管线（`build_audio.py` + `make_procedural_brolls.py` + `render_video.py`）
 - 涵盖撕纸画中画（Torn-paper PiP）、逐字打字机动态字幕（同步 300+ 真实机械键盘击键音效）、透明磨砂信息卡片、程序化 3D 数据矩阵与暖色虚化光斑背景。
 
-### 3. Freesound CC0 实录音效 Skill（`.agents/skills/sound/`）
+### 3. `luxury-ip-edit` 可复用剪辑模版 Skill（`.agents/skills/luxury-ip-edit/`）
+- 将上述全部剪辑规范（1~3 句留人钩子精准卡 `开头.mp3` `24.22s`、6 镜头实拍蒙太奇、去英文人声中段 BGM、IP 上下三态运镜与互动句大图、同色系 3D LUT 调色、先出脚本确认再渲染、30 帧视觉质检）固化为工作区 Skill。
+- 内置通用辅助脚本与引擎模块：
+  - `scripts/analyze_footage.py`：一键探测原片、提取 10ms 级停顿分句、导出听写音频切片与 2 秒眼神接触表；
+  - `scripts/engine.py`：可复用的 60fps 渲染引擎（含 `sage-emerald` / `mocha-gold` 两套同色系 64³ 3D LUT、ROI 合成、`State A↔B` 平滑垂直运镜、亚像素 Ken Burns）；
+  - `scripts/qa_storyboard.py`：一键生成 30 帧成片抽帧质检表。
+- **新视频一句话复用**：把新原片放进根目录，直接对 Agent 说「按 `luxury-ip-edit` 模版剪 `IMG_XXXX.MOV`，先出分镜脚本」即可自动按标准执行。
+
+### 4. Freesound CC0 实录音效 Skill（`.agents/skills/sound/`）
 - 内置音效检索脚本，可依据下载量、评分、时长与 CC0 授权筛选并下载转场 Whoosh、低频 Impact、翻页声、UI 提示音等真实录音素材至 `sfx/`。
 
 ---
